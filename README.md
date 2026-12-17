@@ -1,5 +1,6 @@
 # KiranaCart — Multilingual WhatsApp Grocery List to English SKU Cart
 
+**Live Demo:** https://kiranacart-param2-4c9h3emuux3dpjdwnfrvsh.streamlit.app/  
 **Built for the BharatGen Embeddathon (Techfest 2026, IIT Bombay)**  
 **Powered strictly by BharatGen `param2-embedding` — zero LLMs, zero translation APIs, zero rerankers.**
 
@@ -79,43 +80,10 @@ Every AI model call in this repository is routed through `src/api_client.py` and
 ## 5. Quickstart (Run Locally in 30 Seconds)
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone [https://github.com/mahirakhan2801-dev/kiranacart-param2.git](https://github.com/mahirakhan2801-dev/kiranacart-param2.git)
 cd kiranacart-param2
 pip install -r requirements.txt
 streamlit run src/app.py
 ```
 
-- **Zero-Key Offline Mode:** Works immediately out of the box on all 5 multilingual preset lists using pre-computed Param 2 embeddings (`data/catalog_embeddings.npy` + `data/demo_query_cache.npz`).
-- **Live Custom Queries:** Copy `.env.example` to `.env`, add your `PARAM_API_KEY` (or paste it in the sidebar), and type any custom Indian-language shopping list.
-
-### Reproducing Data & Evaluation
-```bash
-python src/prepare_data.py     # Curate 2,700 SKUs from BigBasket CSV
-python src/build_index.py      # Embed catalog into data/catalog_embeddings.npy
-python evaluation/evaluate.py  # Reproduce benchmark metrics -> evaluation/results.json
-```
-
----
-
-## 6. Repository Structure
-```text
-├── src/
-│   ├── api_client.py          # Centralized Param 2 Embedding API wrapper (only AI call site)
-│   ├── prepare_data.py        # BigBasket 27,555 -> 2,700 SKU curation & deduplication
-│   ├── build_index.py         # Offline batched catalog embedding builder
-│   ├── build_demo_cache.py    # Offline demo vector cache builder (31 preset queries)
-│   ├── engine.py              # WhatsApp parser, Matryoshka search, OOD gate, BM25, substitutes
-│   └── app.py                 # 4-tab Streamlit application
-├── evaluation/
-│   ├── evaluate.py            # 60-query multilingual + 15-OOD benchmark suite
-│   ├── eval_query_vectors.npz # Saved Param 2 query vectors for reproducibility
-│   └── results.json           # Full benchmark metrics & per-query error analysis
-├── data/
-│   ├── catalog.csv            # 2,700 cleaned BigBasket SKUs
-│   ├── catalog_embeddings.npy # Pre-computed 2048-d fp16 Param 2 SKU vectors (11.06 MB)
-│   ├── demo_query_cache.npz   # Pre-computed Param 2 vectors for 5 demo lists
-│   └── demo_query_cache.json  # Query-to-index map for demo cache
-├── requirements.txt
-├── .env.example
-└── README.md
-```
+- **Zero-Key Offline Mode:** Works immediately out of the box on all 5 multilingual preset lists
