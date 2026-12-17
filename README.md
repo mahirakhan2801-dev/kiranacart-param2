@@ -80,7 +80,7 @@ Every AI model call in this repository is routed through `src/api_client.py` and
 ## 5. Quickstart (Run Locally in 30 Seconds)
 
 ```bash
-git clone [https://github.com/mahirakhan2801-dev/kiranacart-param2.git](https://github.com/mahirakhan2801-dev/kiranacart-param2.git)
+git clone https://github.com/mahirakhan2801-dev/kiranacart-param2.git
 cd kiranacart-param2
 pip install -r requirements.txt
 streamlit run src/app.py
