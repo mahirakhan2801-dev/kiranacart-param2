@@ -120,3 +120,9 @@ python evaluation/evaluate.py  # Reproduce benchmark metrics -> evaluation/resul
 ├── .env.example
 └── README.md
 ```
+---
+
+## 7. Credits
+- **Embedding Model:** BharatGen `param2-embedding` (sole AI model used across indexing, retrieval, and evaluation).
+- **Catalog Dataset:** Public BigBasket product catalog (curated and deduplicated to 2,700 grocery SKUs).
+- **Open-Source Stack:** Streamlit, NumPy, Pandas, Plotly, and `rank-bm25`.
